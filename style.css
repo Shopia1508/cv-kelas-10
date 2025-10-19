@@ -1,0 +1,516 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');   
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+section{
+    padding:2rem 9%;
+}
+
+.bar, .bars-animation .bar {
+    box-shadow: none;
+}
+
+a{
+    color: #fff;
+    text-decoration: none;
+}
+
+.navbar{
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 25px 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    visibility: hidden;
+    opacity: 0;
+    animation: show-content 1.5s linear forwards;
+}
+@keyframes show-content {
+    100%{
+        visibility: visible;
+        opacity: 1;
+    }
+    
+}
+.navbar .logo {
+    font-size: 30px;
+    font-weight: 700;
+    transition: color 0.3s ease; 
+}
+
+.navbar .logo:hover {
+    color: #ff6347; 
+}
+.navbar ul{
+    display: flex;
+}
+
+.navbar ul li{
+    list-style: none;
+    margin-left: 35px;
+}
+
+.navbar ul li a{
+    font-size: 20px;
+    font-weight: 500;
+    transition: .5s;
+    font-weight: bold;
+}
+
+.navbar ul li:hover a,
+.navbar ul li.active a {
+        background: rgb(189, 24, 24);
+        border-radius: .5rem;
+        font-size: 1.3rem;
+        padding: .5rem 1.2rem;
+}
+
+.home{
+    display: flex;
+    align-items: center;
+    gap: 100px;
+    height: 100hv;
+    padding: 60px 9% 0;
+    color: #120f0f;
+    visibility: hidden;
+    opacity: 0;
+    animation: show-content 1.5s linear forwards;
+    background: #000;
+   
+}
+
+.home-info h1{
+    font-size: 40px;
+    color: #fff;
+}
+
+.home-info h2{
+    display: inline-block;
+    font-size: 2rem;
+    margin-top: -10px;
+    color: #fff;
+  
+}
+.home-info h2 span {
+    position: relative;
+    display: inline-block;
+    color: transparent;
+    -webkit-text-stroke: rgb(223, 67, 67);
+    animation: display-text 16s linear infinite;
+    animation-delay: calc(-4s * var(--i));
+    font-size: 2rem;
+}
+@keyframes display-text{
+    25%,100%{
+        display: none;
+    }
+}
+
+.home-info h2 span::before{
+    content: attr(data-text);
+    position: absolute;
+    width: 0;
+    border-right: rgb(255, 0, 0);
+    color: rgb(255, 0, 0);;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: fill-text 4s linear infinite
+}
+@keyframes fill-text{
+
+   10%,
+   100% {
+      width: 0;
+   }
+
+   70%,
+   90% {
+    width: 100%;
+   }
+}
+
+.home-info p{
+    font-size: 16px;
+    margin: 10px 0 25px;
+    color: aliceblue;
+}
+
+.home-info .btn-sci{
+    display: flex;
+    align-items: center;
+}
+
+.btn{
+    display: inline-block;
+    padding: 10px 30px;
+    background:  rgb(212, 45, 45);
+    border: 2px solid #fff;
+    border-radius: 40px;
+    box-shadow: 0 0 10px #fff;
+    font-size: 16px;
+    color: #000000;
+    font-weight: 600;
+    transition: .5s;
+}
+
+.btn:hover{
+    background: transparent;
+    color: rgb(255, 0, 0);
+    box-shadow: none;
+}
+
+.home-info .btn-sci .sci{
+    margin-left: 20px;
+}
+
+.home-info .btn-sci .sci a{
+    display: inline-flex;
+    padding: 8px;
+    border: 2px solid rgb(255, 255, 255);
+    border-radius: 50%;
+    font-size: 20px;
+    color: rgb(255, 0, 0);
+    margin: 0 8px;
+    transition: .5s;
+}
+
+.home-info .btn-sci .sci a:hover{
+    background: rgb(255, 0, 0);
+    color: black;
+    box-shadow: 0 0 0 10px  rgb(255, 0, 0);
+    box-shadow: offset-x offset-y blur-radius spread-radius color;
+}
+
+.home-img .img-box {
+    position: relative;
+    width: 30vw;
+    height: 30vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+}
+
+.home-img .img-box ::before,
+.home-img .img-box ::after{
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    transform: rotate(0deg);
+    animation: rotate-border 10s linear in;
+}
+
+
+    .home-img .img-box .img-item {
+        position: relative;
+        width: 70%;
+        height: 70%;
+        background: rgba(12, 4, 4, 0.507);
+        border-radius: 50%;
+        box-shadow: 0px 0px 30px 5px  rgb(255, 0, 0); 
+        display: flex;
+        justify-content: center;
+        z-index: 1;
+        overflow: hidden;
+        animation: float 2s ease-in-out infinite; 
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; /
+    }
+    
+    .home img:hover {
+        box-shadow: 0px
+    
+    }
+
+    
+    @keyframes float {
+        0% {
+            transform: translateY(0); 
+        }
+        50% {
+            transform: translateY(-15px); 
+        }
+        100% {
+            transform: translateY(0); 
+        }
+    }
+    
+   
+    .floating-img:hover {
+        transform: translateY(-10px); 
+        box-shadow: 0 0 30px rgba(255, 175, 210, 0.7); 
+    }
+    
+.bars-animation{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    z-index: -1  ;
+}
+
+.bars-animation .bar{
+    width: 100%;
+    height: 100%;
+    background: #333;
+    transform: translateY(-100%);
+    animation: show-bars .5s ease-in-out forwards;
+    animation-delay: calc(.1s * var(--i));
+}
+
+@keyframes show-bars{
+    100% {
+        transform: translateY(0%);
+    }
+}
+
+
+.about-me {
+    max-width: 800px; 
+    margin: 0 auto; 
+    color: #fff;
+    padding: 5px;
+    font-family: Arial, sans-serif;
+    line-height: 1.8; 
+}
+
+.about {
+    color: rgb(255, 255, 255); 
+}
+
+.me {
+    color: rgb(255, 0, 0); 
+}
+
+.about-me h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    position: relative; 
+}
+
+.about-me h1::after {
+    content: "";
+    height: 3px;
+    background-color: rgb(253, 38, 0);
+    width: 0;
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    transition: width 0.5s ease;
+}
+
+.about-me h1:hover::after {
+    width: 80%; 
+}
+
+  .about-me h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    position: relative;
+    color: #fff;
+  }
+
+  .about-me h2 .riwayat {
+    color: rgb(255, 255, 255); 
+  }
+
+.about-me h2 .pendidikan {
+    color: rgb(255, 5, 5); 
+}
+
+  .about-me h2::after {
+    content: "";
+    height: 3px;
+    background-color:rgb(230, 43, 10);
+    width: 0;
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    transition: width 0.5s ease; 
+}
+
+.about-me h2:hover::after {
+    width: 80%; 
+}
+  .about-me p {
+    font-size: 1.2rem;
+    margin-bottom: 10px; 
+    text-align: left;
+  }
+  
+  .about-me li {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+  }
+  
+
+.skill {
+    width: 400px; 
+    margin: 60px auto; 
+    color: #fff; 
+    padding: 20px;
+    box-shadow: 0 14px 25px red, 0 10px 10px red; 
+    position: relative;
+    align-items: flex-start;
+}
+
+
+.skill ul {
+    list-style: none; 
+    padding: 0; 
+    margin: 0; 
+}
+
+.skill li {
+    margin: 20px 0; 
+    padding: 10px;
+}
+
+.skill h1{
+    font-size: 2rem;
+    text-align: center;
+}
+
+
+.skill h3{
+    font-size: 1.5rem;
+}
+
+.bar {
+    cursor: pointer;
+    background: #353b48; 
+    display: block; 
+    height: 20px; 
+    border: 0; 
+    border-radius: 10px;
+    overflow: hidden; 
+    box-shadow: 0 1px 2px rgba(229, 44, 44, 0.368), 0 1px 2px rgba(189, 0, 0, 0.34);
+    transition: all 0.12s cubic-bezier(0.25, 0.8, 0.25, 1); 
+    align-items: right;
+}
+
+.bar:hover {
+    box-shadow: 0 14px 28px rgba(216, 46, 46, 0.767), 0 5px 5px rgba(194, 61, 61, 0.694); 
+}
+
+.bar span {
+    height: 20px; 
+    float: left; 
+    background: linear-gradient(135deg, rgba(236, 0, 140, 1) 0%, rgba(252, 103, 103, 1) 100%); 
+}
+
+.htmlalya {
+    width: 60%; 
+    animation: html 3s; 
+    
+}
+
+.cssalya {
+    width: 55%; 
+    animation: css 3s; 
+   
+}
+
+.figmaalya {
+    width: 20%; 
+    animation: figma 3s; 
+   
+}
+
+
+@keyframes htmlalya {
+    0% {
+        width: 0%;
+    }
+    100% {
+        width: 60%;
+    }
+}
+
+@keyframes cssalya {
+    0% {
+        width: 0%;
+    }
+    100% {
+        width: 65%;
+    }
+}
+
+@keyframes figmaalya {
+    0% {
+        width: 0%;
+    }
+    100% {
+        width: 20%;
+    }
+}
+
+
+.Portofolio {
+    text-align: center; 
+    margin: 20px auto;
+}
+
+.Portofolio h1 {
+    margin-bottom: 20px; 
+    font-size: 3rem;
+    color: #ffffff;
+    transition: color 0.3s ease;  
+}
+
+.portofolio .logo:hover {
+    color: #ff6347; 
+}
+
+.gallery {
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 10px; 
+}
+
+.gallery img, .gallery video {
+    width: 300px; 
+    height: auto; 
+    object-fit: cover; 
+    border-radius: 8px; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+    cursor: pointer;
+    border: 6px solid #cd4b4b; 
+    box-shadow: 0 8px 12px rgba(198, 8, 8, 0.703); 
+}
+
+.gallery img:hover, .gallery video:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 8px 15px rgba(182, 11, 11, 0.788); 
+    border: 6px solid #a51900; 
+}
+
+.gallery img:hover {
+    transform: scale(1.06); 
+}
+.footerBottom{
+    background-color: #000;
+    padding: 20px;
+    text-align: center;
+}
+.footerBottom p{
+    color: white;
+}
+.designer{
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 400;
+    margin: 0px 5px;
+}
